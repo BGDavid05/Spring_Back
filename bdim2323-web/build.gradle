@@ -1,0 +1,23 @@
+apply plugin: 'war'
+
+dependencies {
+    // Depends on backend module
+    implementation project(':bdim2323-backend')
+
+    // Servlet API (provided by Tomcat at runtime)
+    providedCompile 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+
+    // Jackson - JSON serialization/deserialization
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.0'
+    // Jackson support for Java 8 date/time types
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.16.0'
+
+    // Handlebars template engine
+    implementation 'com.github.jknack:handlebars:4.3.1'
+}
+
+war {
+    // Set the name of the generated WAR file
+    archiveBaseName = 'bdim2323'
+    archiveVersion = ''
+}

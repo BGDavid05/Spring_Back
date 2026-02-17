@@ -1,0 +1,12 @@
+{
+  "dao": {
+    "type": "jdbc"
+  },
+  "database": {
+    "driver": "org.postgresql.Driver",
+    "url": "jdbc:postgresql://localhost:5432/used_car_db",
+    "username": "postgres",
+    "password": "",
+    "poolSize": 5
+  }
+}

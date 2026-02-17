@@ -1,0 +1,13 @@
+apply plugin: 'application'
+
+dependencies {
+    implementation project(':bdim2323-backend')
+}
+
+application {
+    mainClass = 'edu.bbte.idde.bdim2323.ui.UsedCarApp'
+}
+
+run {
+    systemProperty 'app.profile', System.getProperty('app.profile', 'dev')
+}

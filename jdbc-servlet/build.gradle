@@ -1,0 +1,29 @@
+apply plugin: 'war'
+
+dependencies {
+    // Servlet API (provided by Tomcat at runtime)
+    providedCompile 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+
+    // H2 in-memory database
+    implementation 'com.h2database:h2:2.2.224'
+
+    // HikariCP connection pool
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+
+    // Jackson JSON
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.0'
+
+    // Handlebars template engine (for server-side MVC)
+    implementation 'com.github.jknack:handlebars:4.3.1'
+}
+
+war {
+    archiveBaseName = 'gyakorlas'
+    archiveVersion = ''
+}
+
+tasks.register('deploy', Copy) {
+    dependsOn war
+    from war.archiveFile
+    into "${System.env.CATALINA_HOME}/webapps"
+}

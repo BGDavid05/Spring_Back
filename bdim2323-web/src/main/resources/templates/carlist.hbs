@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car List - Used Car Management</title>
+    <link rel="stylesheet" href="{{contextPath}}/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Used Car Management System</h1>
+            <div class="user-info">
+                <span>Welcome, <strong>{{username}}</strong>!</span>
+                <form action="{{contextPath}}/logout" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">Logout</button>
+                </form>
+            </div>
+        </header>
+
+        <main>
+            <h2>Available Cars</h2>
+
+            {{#if cars}}
+                <div class="table-container">
+                    <table class="car-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Brand</th>
+                                <th>Year</th>
+                                <th>Price</th>
+                                <th>Kilometers</th>
+                                <th>Upload Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each cars}}
+                            <tr>
+                                <td>{{id}}</td>
+                                <td><strong>{{title}}</strong></td>
+                                <td>{{brand}}</td>
+                                <td>{{year}}</td>
+                                <td class="price">€{{price}}</td>
+                                <td>{{kilometers}} km</td>
+                                <td>{{uploadDate}}</td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            {{else}}
+                <div class="no-data">
+                    <p>No cars available at the moment.</p>
+                    <p>Check back later!</p>
+                </div>
+            {{/if}}
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Used Car Management System | Lab Assignment</p>
+        </footer>
+    </div>
+</body>
+</html>
