@@ -1,0 +1,29 @@
+plugins {
+    id 'war'
+}
+
+group = 'hu.labvizsga'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+//archivesBaseName = 'labvizsga'
+
+dependencies {
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+    runtimeOnly 'com.h2database:h2:2.2.224'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.16.1'
+    implementation 'org.thymeleaf:thymeleaf:3.1.2.RELEASE'
+    implementation 'com.github.jknack:handlebars:4.3.1'
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+}
+
+task deploy(type: Copy) {
+    from war.archiveFile
+    into "${System.env.CATALINA_HOME}/webapps"
+}
+deploy.dependsOn war
